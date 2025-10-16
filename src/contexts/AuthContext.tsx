@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { supabase, User } from '../lib/supabase';
+import { config } from '../lib/config';
 import { Session } from '@supabase/supabase-js';
 
 type AuthContextType = {
@@ -82,6 +83,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   useEffect(() => {
+    // Handle OAuth callback: exchange the code for a session
+    try {
+      const url = new URL(window.location.href);
+      const code = url.searchParams.get('code');
+      const errorDescription = url.searchParams.get('error_description');
+      if (errorDescription) {
+        console.error('OAuth error:', decodeURIComponent(errorDescription));
+      }
+      if (code) {
+        supabase.auth
+          .exchangeCodeForSession({ code })
+          .then(({ error }) => {
+            if (error) {
+              console.error('Error exchanging OAuth code:', error);
+            } else {
+              // Clean URL params after successful exchange
+              window.history.replaceState({}, document.title, window.location.origin + window.location.pathname);
+            }
+          })
+          .catch((e) => console.error('Unexpected OAuth exchange error:', e));
+      }
+    } catch (e) {
+      console.error('OAuth URL handling error:', e);
+    }
+
     supabase.auth.getSession().then(({ data: { session: currentSession } }) => {
       setSession(currentSession);
       if (currentSession?.user) {
@@ -127,7 +153,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { error } = await supabase.auth.signInWithOAuth({
       provider: 'google',
       options: {
-        redirectTo: window.location.origin,
+        redirectTo: config.authRedirectUrl,
       },
     });
     if (error) console.error('Error signing in:', error);

@@ -62,10 +62,7 @@ To enable Google sign-in:
 
 The app is ready for AI integration. See `OPENROUTER_INTEGRATION.md` for complete setup instructions.
 
-**API Key** (already configured):
-```
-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
-```
+**API Key**: Set `OPENROUTER_API_KEY` securely on your backend/server. Do not commit or expose API keys in the frontend.
 
 **Integration Points**:
 - Workout plan generation
