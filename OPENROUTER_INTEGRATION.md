@@ -4,10 +4,7 @@ This document provides complete instructions for integrating OpenRouter AI into 
 
 ## API Configuration
 
-**API Key (Already Configured)**:
-```
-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
-```
+**API Key**: store securely as `OPENROUTER_API_KEY` in your backend `.env`.
 
 **Base URL**:
 ```
@@ -38,7 +35,7 @@ import json
 import hashlib
 from datetime import datetime, timedelta
 
-OPENROUTER_API_KEY = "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"
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 # Simple in-memory cache (use Redis in production)

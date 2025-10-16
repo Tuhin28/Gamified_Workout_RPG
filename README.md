@@ -50,9 +50,12 @@ The app uses the following main tables:
 npm install
 ```
 
-3. The environment variables are already configured in `.env`:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_ANON_KEY`
+3. Create a `.env` file from the example and populate values:
+   - Copy `.env.example` to `.env`
+   - Fill in:
+     - `VITE_SUPABASE_URL`
+     - `VITE_SUPABASE_ANON_KEY`
+     - `VITE_AUTH_REDIRECT_URL` (e.g., `http://localhost:5173`)
 
 4. Start the development server:
 
@@ -101,11 +104,11 @@ Skills are unlocked based on deterministic criteria:
 
 ## OpenRouter AI Integration
 
-The app is pre-configured to use OpenRouter for AI-powered features.
+The app is ready to use OpenRouter for AI-powered features.
 
 ### Setup
 
-The API key is already configured: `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`
+Do not expose API keys in the frontend. Configure `OPENROUTER_API_KEY` on a backend and proxy requests.
 
 ### Available Models
 
@@ -131,7 +134,7 @@ import os
 import requests
 import json
 
-OPENROUTER_API_KEY = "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"
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "")
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 
 def generate_workout_plan(profile_json, sessions_json):

@@ -3,10 +3,12 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import { Onboarding } from './components/Onboarding';
 import { Dashboard } from './components/Dashboard';
 import { supabase } from './lib/supabase';
+import { GuestDemo } from './components/GuestDemo';
 
 function AppContent() {
   const { user, loading, signIn } = useAuth();
   const [hasOnboarded, setHasOnboarded] = useState<boolean | null>(null);
+  const [guestMode, setGuestMode] = useState<boolean>(false);
 
   useEffect(() => {
     if (user) {
@@ -36,7 +38,7 @@ function AppContent() {
     );
   }
 
-  if (!user) {
+  if (!user && !guestMode) {
     return (
       <div className="min-h-screen flex items-center justify-center p-4">
         <div className="max-w-md w-full text-center">
@@ -72,8 +74,11 @@ function AppContent() {
               </div>
             </div>
 
-            <button onClick={signIn} className="btn-primary w-full">
+            <button onClick={signIn} className="btn-primary w-full mb-3">
               Sign in with Google
+            </button>
+            <button onClick={() => setGuestMode(true)} className="btn-secondary w-full">
+              Continue as Guest
             </button>
           </div>
 
@@ -83,6 +88,10 @@ function AppContent() {
         </div>
       </div>
     );
+  }
+
+  if (!user && guestMode) {
+    return <GuestDemo onExit={() => setGuestMode(false)} />;
   }
 
   if (!hasOnboarded) {
